@@ -1,5 +1,7 @@
 # FirstAngularApp
 
+**Live demo:** https://ziadhanii.github.io/first-angular-app/
+
 A task management web application built with Angular 19, allowing users to select profiles and manage their tasks.
 
 ## Technologies Used
