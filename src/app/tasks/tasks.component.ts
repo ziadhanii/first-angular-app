@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 
 import { TaskComponent } from './task/task.component';
 import { NewTaskComponent } from './new-task/new-task.component';
@@ -6,27 +6,26 @@ import { TasksService } from './tasks.service';
 
 @Component({
   selector: 'app-tasks',
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './tasks.component.html',
   styleUrl: './tasks.component.css',
   imports: [TaskComponent, NewTaskComponent],
 })
 export class TasksComponent {
-  @Input({ required: true }) userId!: string;
-  @Input({ required: true }) name!: string;
-  isAddingTask = false;
+  readonly userId = input.required<string>();
+  readonly name = input.required<string>();
 
-  constructor(private tasksService: TasksService) { }
+  readonly isAddingTask = signal(false);
 
-  get selectedUserTasks() {
-    return this.tasksService.getUserTasks(this.userId);
-  }
+  private readonly tasksService = inject(TasksService);
+
+  readonly selectedUserTasks = computed(() => this.tasksService.getUserTasks(this.userId()));
 
   onStartAddTask() {
-    this.isAddingTask = true;
+    this.isAddingTask.set(true);
   }
 
   onCloseAddTask() {
-    this.isAddingTask = false;
+    this.isAddingTask.set(false);
   }
 }
