@@ -2,14 +2,14 @@
 
 **Live demo:** https://ziadhanii.github.io/first-angular-app/
 
-A task management web application built with Angular 19, allowing users to select profiles and manage their tasks.
+A task management web application built with Angular 22, allowing users to select profiles and manage their tasks.
 
 ## Technologies Used
 
-- **Angular 19** (`@angular/core`, `@angular/forms`, `@angular/router`)
-- **TypeScript** (~5.7)
-- **RxJS** (~7.8)
-- **Angular CLI** (19.1.6)
+- **Angular 22** (`@angular/core`, `@angular/forms`, `@angular/router`)
+- **TypeScript** (~6.0)
+- **RxJS** (~7.8.0)
+- **Angular CLI** (22.3.2)
 - **Jasmine & Karma** for unit testing
 
 ## Project Structure
